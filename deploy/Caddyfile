@@ -1,0 +1,38 @@
+# Servidor de archivos dentro del contenedor. El HTTPS y el dominio los maneja el Caddy compartido del VPS.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	# Los archivos de _astro cambian de nombre en cada versión: se guardan un año
+	@assets path /_astro/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+	# Las páginas se revisan siempre, para que una versión nueva se vea al momento
+	@pages not path /_astro/*
+	header @pages Cache-Control "no-cache"
+
+	# /ventas/ lleva a /ventas
+	@slash path_regexp slash ^/([a-z0-9-]+)/$
+	redir @slash /{re.slash.1} 308
+
+	try_files {path} {path}/index.html
+	file_server
+
+	handle_errors {
+		header Cache-Control "no-store"
+		rewrite * /404.html
+		file_server
+	}
+}

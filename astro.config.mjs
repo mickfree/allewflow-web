@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://allenflow.com',
+  // Direcciones sin barra final: /ventas
+  trailingSlash: 'never',
   integrations: [sitemap()],
   // Precarga las páginas marcadas con data-astro-prefetch al pasar el cursor
   prefetch: true,

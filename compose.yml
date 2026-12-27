@@ -1,0 +1,19 @@
+# Web pública de Allenflow en el VPS (~/allenflow-web, clon de este repo).
+# Actualizar:  git pull && docker compose up -d --build
+# Sin puertos publicados: el Caddy compartido (af-proxy) la llama en http://landing:8080
+name: landing
+
+services:
+  landing:
+    build: .
+    image: allenflow-web
+    container_name: landing
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/data, /config, /tmp]
+    networks: [allenflow]
+    mem_limit: 128m
+
+networks:
+  allenflow:
+    external: true
