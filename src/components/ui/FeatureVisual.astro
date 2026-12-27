@@ -1,0 +1,23 @@
+---
+// Ilustración de cada tarjeta, según el tipo definido en features.ts
+import type { Visual } from '@/data/features';
+import Icon from './Icon.astro';
+interface Props { visual: Visual }
+const { visual } = Astro.props;
+const tones = { ok: 'bg-[#e6f5ef] text-[#047857]', warn: 'bg-[#fdf1e1] text-[#92400e]' };
+const row = 'flex items-center justify-between gap-2.5 rounded-md bg-white px-3 py-2.5 text-[#1a1a1a] shadow-lg';
+---
+<div aria-hidden="true" class="absolute inset-x-6 top-35 bottom-18 flex flex-col justify-center gap-2 text-xs font-medium tabular-nums">
+  {visual.kind === 'rows' && visual.rows.map((item) => (
+    <div class={row}>{item.label}
+      {item.value && <span class:list={item.tone ? ['rounded-full px-2.5 py-0.5', tones[item.tone]] : 'font-semibold'}>{item.value}</span>}
+      {item.enabled !== undefined && <i class:list={['flex h-4.5 w-7.5 rounded-full p-0.5', item.enabled ? 'justify-end bg-brand' : 'bg-[#c4c4c4]']}><i class="size-3.5 rounded-full bg-white" /></i>}
+    </div>
+  ))}
+  {visual.kind === 'pills' && visual.items.map((item) => <span class:list={['rounded-full px-4 py-1.5', item === visual.active ? 'bg-white text-center text-black' : 'self-end bg-white/15']}>{item}</span>)}
+  {visual.kind === 'lookup' && (
+    <div class="flex items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-sm text-[#1a1a1a]"><Icon name="search" size={16} />{visual.query}</div>
+    <div class="rounded-md bg-white px-3 py-2.5 text-[#1a1a1a] shadow-lg"><b class="block font-semibold">{visual.result}</b><span class="text-[#666]">{visual.detail}</span></div>
+  )}
+  {visual.kind === 'rates' && visual.rates.map((rate) => <p class="mb-2">{rate.label}<b class="block text-[44px] leading-none font-light tracking-tight">{rate.value}</b></p>)}
+</div>

@@ -1,0 +1,5 @@
+---
+import { faqGroups } from '@/data/faq';
+import Accordion from '../ui/Accordion.astro';
+---
+<section id="preguntas" class="gutter">{faqGroups.map((group) => <Accordion {group} />)}</section>

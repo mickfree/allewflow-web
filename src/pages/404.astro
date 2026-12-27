@@ -1,0 +1,13 @@
+---
+import DemoCta from '@/components/sections/DemoCta.astro';
+import Button from '@/components/ui/Button.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+<BaseLayout title="Página no encontrada">
+  <section class="gutter grid min-h-[60vh] place-content-center justify-items-center py-20 text-center">
+    <h1 class="heading">No encontramos esta página</h1>
+    <p class="mt-6 mb-10 text-soft">Puede que el enlace haya cambiado o esté mal escrito.</p>
+    <Button href="/">Volver al inicio</Button>
+  </section>
+  <DemoCta />
+</BaseLayout>

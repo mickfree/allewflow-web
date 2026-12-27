@@ -1,0 +1,18 @@
+---
+import { areas } from '@/data/areas';
+import { getDemoUrl, navLinks, site } from '@/data/site';
+const columns = [
+  { title: 'Módulos', links: areas.map((area) => ({ label: area.name, href: `/${area.slug}` })) },
+  { title: site.name, links: [...navLinks, { label: 'Solicitar demo', href: getDemoUrl() }] },
+];
+---
+<footer class="mx-4 grid grid-cols-2 gap-x-4 gap-y-9 border-t border-line pt-9 pb-10 text-[13px] tab:mx-10 nav:grid-cols-[1fr_240px_240px]">
+  <p class="col-span-full text-[26px] leading-tight tracking-tight nav:col-span-1">{site.tagline}</p>
+  {columns.map((column) => (
+    <div>
+      <h2 class="mb-4 font-semibold">{column.title}</h2>
+      <ul class="space-y-2.5">{column.links.map((link) => <li><a href={link.href} class="text-muted hover:text-ink">{link.label}</a></li>)}</ul>
+    </div>
+  ))}
+  <p class="col-span-full mt-5 border-t border-line pt-7 text-xs text-muted tab:mt-16">© {new Date().getFullYear()} {site.name}</p>
+</footer>

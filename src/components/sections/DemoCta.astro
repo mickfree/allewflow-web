@@ -1,0 +1,15 @@
+---
+import { getDemoUrl } from '@/data/site';
+import Button from '../ui/Button.astro';
+---
+<section id="demo" class="relative mt-15 grid h-150 place-content-center justify-items-center overflow-hidden px-4 text-center tab:h-205">
+  <canvas data-sphere width="1480" height="1480" aria-hidden="true" class="sphere"></canvas>
+  <h2 class="relative text-[40px] leading-[1.08] font-light tracking-[-0.05em] tab:text-[56px]">Solicita tu demo<br />ahora</h2>
+  <p class="relative mt-9 mb-10 font-semibold">Una conversación corta, sin compromiso.</p>
+  <Button href={getDemoUrl()} class="relative">Solicitar demo</Button>
+</section>
+<script>import { initSphere } from '@/scripts/sphere'; initSphere();</script>
+<style>
+  .sphere { position: absolute; left: 50%; top: 50%; width: 460px; height: 460px; transform: translate(-50%, -50%); }
+  @media (width >= 701px) { .sphere { width: 740px; height: 740px; } }
+</style>

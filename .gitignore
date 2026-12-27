@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+
+# Generado por Astro
+dist/
+.astro/
+
+# Variables privadas
+.env
+.env.*
+!.env.example
+
+# Herramientas de diseño (no son parte de la web)
+.claude/
+.impeccable/
+
+# Editor y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Registros
+*.log

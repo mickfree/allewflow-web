@@ -1,0 +1,51 @@
+---
+import { modules } from '@/data/modules';
+import Icon from '../ui/Icon.astro';
+import ScreenFrame from '../ui/ScreenFrame.astro';
+const total = modules.length;
+// Posición de cada tarjeta respecto a la activa: -1 a la izquierda, 0 al centro, 1 a la derecha
+const getOffset = (index: number) => ((index + total + total / 2) % total) - total / 2;
+---
+<section id="modulos" data-carousel class="overflow-hidden bg-white pt-20 text-center text-black tab:pt-28">
+  <h2 class="heading gutter">Haz avanzar tu negocio</h2>
+  <p class="gutter mt-6 mb-8 tab:mb-10">Cada área trabaja con la misma información.</p>
+  <div class="no-scrollbar gutter flex gap-2 overflow-x-auto py-2 nav:justify-center" role="group" aria-label="Elegir módulo">
+    {modules.map((module, index) => <button type="button" data-carousel-tab aria-pressed={index === 0 ? 'true' : 'false'} class="rounded-full px-4 py-3 whitespace-nowrap transition-colors hover:bg-black/5 aria-pressed:bg-black/8">{module.name}</button>)}
+  </div>
+  <div class="track" data-carousel-track>
+    {modules.map((module, index) => (
+      <a href={`/${module.area}`} data-carousel-slide data-offset={getOffset(index)} inert={index !== 0} class="slide scene" style={{ '--p': getOffset(index), '--light': module.tones[0], '--mid': module.tones[1], '--dark': module.tones[2] }}>
+        <div class="relative z-2 max-w-110 px-4 py-9 tab:px-8 tab:py-11">
+          <h3 class="mb-3 font-serif text-[26px] leading-[1.08] tracking-[-0.02em]">{module.title}</h3>
+          <p>{module.text}</p>
+        </div>
+        <ScreenFrame image={module.screen} alt={`Pantalla de ${module.name} en Allenflow`} sizes="(width < 701px) 92vw, 35vw" class="screen" />
+        <div class="float first" aria-hidden="true"><small>{module.action.label}</small><b>{module.action.value}</b><span class="fake-button">{module.action.button}</span></div>
+        <div class="float second" aria-hidden="true">{module.rows.map(([label, value]) => <p><span>{label}</span><span>{value}</span></p>)}</div>
+        <Icon name="arrow" size={24} class="absolute right-5 bottom-6 z-4 tab:right-8 tab:bottom-8" />
+      </a>
+    ))}
+  </div>
+  <div class="relative mx-4 mt-7 flex h-9 items-center justify-center tab:mx-10">
+    <div class="flex items-center gap-2" aria-hidden="true">{modules.map((_, index) => <i data-carousel-dot data-active={index === 0 ? '' : undefined} class="h-1 w-1 rounded-full bg-[#cfcfcf] transition-all duration-400 data-active:w-8 data-active:bg-black" />)}</div>
+    <button type="button" data-carousel-pause aria-label="Pausar" class="group absolute right-0 grid size-9 place-items-center rounded-full border border-[#dedede] hover:bg-black/5"><Icon name="pause" size={15} class="group-data-paused:hidden" /><Icon name="play" size={15} class="hidden group-data-paused:block" /></button>
+  </div>
+</section>
+<script>import { initCarousel } from '@/scripts/carousel'; initCarousel();</script>
+<style>
+  .track { --w: 100vw; position: relative; height: 520px; margin-top: 24px; }
+  .slide { position: absolute; left: 50%; width: var(--w); height: 100%; overflow: hidden; text-align: left; color: #fff; transform: translateX(calc(-50% + var(--p) * (var(--w) + 40px))); transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+  .slide[data-jump] { transition: none; }
+  .screen { position: absolute; left: 4%; top: 38%; width: 92%; box-shadow: 0 22px 50px -12px #0009; }
+  .float { position: absolute; z-index: 3; padding: 14px 16px; border-radius: 6px; background: #fff; color: #1a1a1a; font-size: 12px; font-weight: 500; line-height: 1.45; font-variant-numeric: tabular-nums; box-shadow: 0 14px 34px -10px #0009; }
+  .float small { font-size: 11px; color: #666; } .float b { display: block; font-size: 19px; font-weight: 600; }
+  .float p { display: flex; justify-content: space-between; gap: 28px; padding: 3px 0; }
+  .fake-button { display: block; margin-top: 8px; padding: 5px 26px; border-radius: 4px; background: #1a1a1a; color: #fff; font-size: 11px; text-align: center; }
+  .first { left: 6%; bottom: 17%; } .second { right: 6%; bottom: 21%; }
+  @media (width >= 701px) {
+    .track { --w: min(893px, 62vw); height: calc(var(--w) / 1.6); margin-top: 41px; }
+    .slide { border-radius: 8px; }
+    .screen { left: 23.5%; top: 38%; width: 55%; }
+    .first { left: 11%; top: 48%; bottom: auto; } .second { right: 12%; bottom: 16%; }
+  }
+</style>

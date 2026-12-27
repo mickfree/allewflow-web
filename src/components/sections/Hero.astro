@@ -1,0 +1,45 @@
+---
+import accounting from '@/assets/screens/accounting.webp';
+import inventory from '@/assets/screens/inventory.webp';
+import sales from '@/assets/screens/sales.webp';
+import { getDemoUrl } from '@/data/site';
+import Button from '../ui/Button.astro';
+import ScreenFrame from '../ui/ScreenFrame.astro';
+const lines = ['Un solo sistema', 'ordena tu empresa'];
+const facts = [
+  { value: 'SUNAT', label: 'tipo de cambio diario' },
+  { value: 'PCGE', label: 'plan contable peruano' },
+  { value: 'Sedes', label: 'todas en un mismo lugar' },
+];
+---
+<section class="overflow-hidden pt-18 text-center tab:pt-40">
+  <h1 class="text-[43px] leading-[1.04] font-light tracking-[-0.055em] tab:text-[64px]">
+    {lines.map((line) => <span class="-mb-[.16em] block overflow-hidden pb-[.16em]"><span data-hero-line class="block">{line}</span></span>)}
+  </h1>
+  <div data-hero-fade class="mt-8 mb-6"><Button href={getDemoUrl()}>Solicitar demo</Button></div>
+  <p data-hero-fade>Te lo mostramos con un ejemplo de tu rubro.</p>
+  <div class="screens" data-hero-screens>
+    <ScreenFrame image={inventory} alt="" sizes="(width < 701px) 1px, 593px" class="side left" data-hero-screen="left" />
+    <ScreenFrame image={sales} alt="Cotizaciones de venta en Allenflow, con cliente, total y estado" sizes="(width < 701px) 100vw, 660px" priority class="center" data-hero-screen="center" />
+    <ScreenFrame image={accounting} alt="" sizes="(width < 701px) 1px, 593px" class="side right" data-hero-screen="right" />
+  </div>
+  <div class="gutter pt-12 pb-20 tab:pt-16 tab:pb-30">
+    <p class="text-soft">Preparado para la forma de trabajar en Perú</p>
+    <ul class="mt-10 flex justify-center gap-3 tab:mt-14 tab:gap-30">
+      {facts.map((fact) => <li class="flex-1 text-xs tab:w-41 tab:flex-none"><b class="mb-2.5 block text-[25px] leading-[1.08] font-light tracking-[-0.04em] tab:mb-4 tab:text-[40px]">{fact.value}</b>{fact.label}</li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .screens { margin: 56px 16px 0; }
+  .side { display: none; }
+  @media (width >= 701px) {
+    .screens { position: relative; height: 372px; margin: 77px 0 0; }
+    .side, .center { display: block; position: absolute; left: 50%; }
+    .center { width: 660px; transform: translateX(-50%); }
+    .side { width: 593px; top: 35px; filter: brightness(.55); }
+    .left { transform: translateX(-960px) rotate(-1.6deg); }
+    .right { transform: translateX(367px) rotate(1.6deg); }
+    :global([data-theme='light']) .side { filter: none; opacity: .5; }
+  }
+</style>

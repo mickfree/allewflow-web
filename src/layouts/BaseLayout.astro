@@ -1,0 +1,56 @@
+---
+import '@/styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { Font, getImage } from 'astro:assets';
+import defaultImage from '@/assets/screens/sales.webp';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import { site } from '@/data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata; // imagen al compartir el enlace
+  animated?: boolean; // la portada espera a GSAP para su entrada
+}
+const { title, description = site.description, image = defaultImage, animated = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline.toLowerCase()}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', position: 'left top', format: 'jpg' });
+---
+<!doctype html>
+<html lang="es" data-theme={site.defaultTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:image" content={new URL(shareImage.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-hanken" preload />
+    <Font cssVariable="--font-newsreader" />
+    <script is:inline define:vars={{ animated }}>
+      // Aplica el tema guardado antes de pintar, para que no parpadee
+      const root = document.documentElement;
+      try { const saved = localStorage.getItem('theme'); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; } catch {}
+      // Oculta la portada hasta que GSAP la anime; si GSAP no llega, se muestra igual
+      if (animated && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.dataset.intro = 'pending';
+        setTimeout(() => delete root.dataset.intro, 2500);
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:z-30 focus:bg-action focus:p-4 focus:text-on-action">Saltar al contenido</a>
+    <Header />
+    <main id="contenido"><slot /></main>
+    <Footer />
+  </body>
+</html>

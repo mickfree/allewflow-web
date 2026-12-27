@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+/* Colores del tema. El oscuro es la base; el claro solo cambia estos valores. */
+:root {
+  color-scheme: dark;
+  --canvas: #000; --ink: #fff; --soft: #d6d6d6; --muted: #a0a0a0;
+  --line: #3d3d3d; --field: #333; --panel: #000; --panel-hover: #0d0d0d; --chip: #1c1c1c;
+  --action: #fff; --action-hover: #d9d9d9; --on-action: #000; --focus: #38a5e0;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --canvas: #f5f5f4; --ink: #111; --soft: #4a4a4a; --muted: #5c5c5c;
+  --line: #cfcfcd; --field: #e6e6e4; --panel: #fff; --panel-hover: #fbfbfa; --chip: #efefed;
+  --action: #111; --action-hover: #383838; --on-action: #fff; --focus: #0369a1;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-panel: var(--panel);
+  --color-chip: var(--chip);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --font-sans: var(--font-hanken);
+  --font-serif: var(--font-newsreader);
+}
+@theme {
+  --color-brand: #0284c7;
+  --color-brand-orange: #ea580c;
+  /* tab: tablet en adelante. nav: cuando cabe el menú completo. */
+  --breakpoint-tab: 701px;
+  --breakpoint-nav: 1181px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: var(--font-sans); font-size: 15px; line-height: 1.4; background: var(--canvas); color: var(--ink); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  ::selection { background: #0284c7; color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition: none !important; animation: none !important; }
+  }
+}
+
+/* Espacio lateral común */
+@utility gutter { padding-inline: 16px; @variant tab { padding-inline: 40px; } }
+/* Título de sección */
+@utility heading { font-size: 28px; line-height: 1.08; font-weight: 400; letter-spacing: -0.04em; text-wrap: balance; @variant tab { font-size: 40px; } }
+/* Fondo con luz para las tarjetas, según tres tonos */
+@utility scene { background: radial-gradient(70% 90% at 78% 12%, var(--light), #0000 70%), radial-gradient(120% 60% at 30% 110%, var(--dark), #0000 75%), var(--mid); }
+
+/* En claro, las capturas blancas necesitan borde y sombra para separarse del fondo */
+@layer components {
+  [data-theme='light'] .screen-frame { box-shadow: 0 0 0 1px #dededc, 0 24px 48px -24px #00000040; }
+}
+
+/* Mientras GSAP carga, la portada espera oculta (lo activa BaseLayout) */
+[data-intro='pending'] :is([data-hero-line], [data-hero-fade], [data-hero-screens]) { visibility: hidden; }
+
+/* Listas deslizables sin barra visible */
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }

@@ -1,0 +1,28 @@
+---
+// Panel desplegable con las 4 áreas y una captura de la que se señala
+import { areas } from '@/data/areas';
+import Icon from './ui/Icon.astro';
+import ScreenFrame from './ui/ScreenFrame.astro';
+---
+<div data-modules class="nav:contents">
+  <button type="button" data-modules-trigger aria-expanded="false" aria-controls="modules-panel" class="hidden items-center gap-1.5 text-sm font-semibold uppercase hover:text-muted nav:flex">
+    Módulos <Icon name="chevron" size={15} class="transition-transform" />
+  </button>
+  <div id="modules-panel" data-modules-panel class="nav:absolute nav:inset-x-0 nav:top-full nav:hidden nav:border-b nav:border-line nav:bg-canvas nav:px-10 nav:py-10">
+    <div class="nav:mx-auto nav:grid nav:max-w-[1200px] nav:grid-cols-[1fr_420px] nav:gap-16">
+      <ul class="grid content-start gap-1 nav:grid-cols-2 nav:gap-4">
+        {areas.map((area, index) => (
+          <li>
+            <a href={`/${area.slug}`} data-astro-prefetch data-area={index} class="block rounded py-2.5 transition-colors nav:p-5 nav:hover:bg-ink/10">
+              <span class="block text-xl font-medium tracking-tight">{area.name}</span>
+              <span class="mt-1 block text-muted">{area.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="hidden nav:block" aria-hidden="true">
+        {areas.map((area, index) => <ScreenFrame image={area.main.image} alt="" sizes="420px" data-area-preview={index} hidden={index !== 0} class="[&[hidden]]:hidden" />)}
+      </div>
+    </div>
+  </div>
+</div>

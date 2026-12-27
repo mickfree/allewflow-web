@@ -1,0 +1,31 @@
+---
+import { features } from '@/data/features';
+import FeatureVisual from '../ui/FeatureVisual.astro';
+import Icon from '../ui/Icon.astro';
+---
+<section id="plataforma" data-slider class="bg-white pt-22 text-black tab:pt-28">
+  <div class="gutter mb-12 grid justify-items-center gap-5 text-center tab:mb-20 tab:grid-cols-2 tab:justify-items-start tab:text-left">
+    <h2 class="heading max-w-[11em]">Todas tus áreas en una sola plataforma</h2>
+    <p class="max-w-136">Controla quién aprueba, qué se mueve en cada sede y cuánto falta cobrar, sin pasar datos de una hoja de cálculo a otra.</p>
+  </div>
+  <ul data-slider-track tabindex="0" aria-label="Funciones" class="no-scrollbar gutter flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto tab:scroll-px-10 tab:gap-10">
+    {features.map((feature) => (
+      <li data-feature-card class="flex-[0_0_296px] snap-start tab:flex-[0_0_310px]">
+        <a href={`/${feature.area}`} class="scene relative block h-105 overflow-hidden rounded-lg p-6 text-white" style={{ '--light': feature.tones[0], '--mid': feature.tones[1], '--dark': feature.tones[2] }}>
+          <h3 class="mb-2 text-xl leading-6 font-semibold tracking-tight">{feature.title}</h3>
+          <p class="text-xs">{feature.text}</p>
+          <FeatureVisual visual={feature.visual} />
+          <Icon name="arrow" size={24} class="absolute right-6 bottom-6" />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="relative mx-4 mt-7 flex h-9 items-center justify-center tab:mx-10">
+    <div class="flex items-center gap-2" aria-hidden="true">{features.map((_, index) => <i data-slider-dot data-active={index === 0 ? '' : undefined} class="h-1 w-1 rounded-full bg-[#cfcfcf] transition-all duration-400 data-active:w-8 data-active:bg-black" />)}</div>
+    <div class="absolute right-0 flex gap-2">
+      <button type="button" data-slider-prev aria-label="Anterior" class="grid size-9 place-items-center rounded-full border border-[#dedede] hover:bg-black/5"><Icon name="prev" size={15} /></button>
+      <button type="button" data-slider-next aria-label="Siguiente" class="grid size-9 place-items-center rounded-full border border-[#dedede] hover:bg-black/5"><Icon name="next" size={15} /></button>
+    </div>
+  </div>
+</section>
+<script>import { initSlider } from '@/scripts/carousel'; initSlider();</script>

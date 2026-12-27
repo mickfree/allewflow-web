@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+---
+<button type="button" data-theme-toggle aria-label="Cambiar tema" class="grid size-11 shrink-0 place-items-center rounded border border-line transition-colors hover:bg-ink/10 tab:size-15">
+  <Icon name="sun" class="sun" /><Icon name="moon" class="moon" />
+</button>
+<script>import '@/scripts/theme';</script>
+<style is:global>
+  .moon, [data-theme='light'] .sun { display: none; }
+  [data-theme='light'] .moon { display: block; }
+</style>

@@ -1,0 +1,10 @@
+---
+import type { FaqGroup } from '@/data/faq';
+import Icon from './Icon.astro';
+interface Props { group: FaqGroup }
+const { group } = Astro.props;
+---
+<details data-accordion class="group border-t border-line">
+  <summary class="flex list-none items-center justify-between gap-5 py-7 tab:py-9 [&::-webkit-details-marker]:hidden"><h2 class="heading">{group.title}</h2><Icon name="plus" class="transition-transform duration-300 group-open:rotate-45" /></summary>
+  <div class="grid max-w-148 gap-9 pb-14 nav:ml-[54%]">{group.items.map((item) => <div><h3 class="mb-3 text-xl leading-6 font-semibold">{item.title}</h3><p class="text-soft">{item.text}</p></div>)}</div>
+</details>

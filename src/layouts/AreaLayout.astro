@@ -1,0 +1,56 @@
+---
+// Plantilla común de las páginas de área. Los textos salen de areas.ts
+import DemoCta from '@/components/sections/DemoCta.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ScreenFrame from '@/components/ui/ScreenFrame.astro';
+import { areas, type Area } from '@/data/areas';
+import { modules } from '@/data/modules';
+import { getDemoUrl } from '@/data/site';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props { slug: Area['slug'] }
+const { slug } = Astro.props;
+const area = areas.find((item) => item.slug === slug)!;
+const otherAreas = areas.filter((item) => item.slug !== slug);
+// El fondo de la captura usa los tonos del módulo principal del área
+const [light, mid, dark] = modules.find((module) => module.area === slug)!.tones;
+---
+<BaseLayout title={area.seoTitle} description={area.seoDescription} image={area.main.image}>
+  <section class="gutter grid gap-8 pt-14 pb-12 tab:pt-24 tab:pb-16 nav:grid-cols-[1.5fr_1fr] nav:items-end nav:gap-20">
+    <h1 class="max-w-[13em] text-[40px] leading-[1.04] font-light tracking-[-0.055em] text-balance tab:text-[64px]">{area.title}</h1>
+    <div class="max-w-110">
+      <p class="mb-8 text-lg text-soft">{area.intro}</p>
+      <Button href={getDemoUrl(`Hola, quiero una demo de Allenflow para ${area.name.toLowerCase()}.`)}>Solicitar demo</Button>
+    </div>
+  </section>
+  <div class="tab:px-10">
+    <div class="scene px-4 pt-10 tab:rounded-lg tab:px-16 tab:pt-16" style={{ '--light': light, '--mid': mid, '--dark': dark }}>
+      <ScreenFrame image={area.main.image} alt={area.main.alt} sizes="(width < 701px) 92vw, (width < 1400px) 85vw, 1200px" priority class="mx-auto max-w-300 rounded-b-none!" />
+    </div>
+  </div>
+  <section class="gutter pt-22 tab:pt-32">
+    <h2 class="heading">Lo que puedes hacer</h2>
+    <ul class="mt-10 grid gap-x-10 tab:mt-14 tab:grid-cols-2">
+      {area.capabilities.map((item) => <li class="border-t border-line py-7 tab:py-9"><h3 class="mb-2.5 text-xl leading-6 font-semibold tracking-tight">{item.title}</h3><p class="max-w-110 text-soft">{item.text}</p></li>)}
+    </ul>
+  </section>
+  <section class="gutter grid items-center gap-10 pt-18 tab:pt-28 nav:grid-cols-[1fr_1.7fr] nav:gap-20">
+    <div><h2 class="heading">{area.second.title}</h2><p class="mt-6 max-w-110 text-soft">{area.second.text}</p></div>
+    <ScreenFrame image={area.second.image} alt={area.second.alt} sizes="(width < 1181px) 94vw, 60vw" />
+  </section>
+  <section class="gutter pt-22 tab:pt-32">
+    <h2 class="heading">Se conecta con el resto</h2>
+    <ul class="mt-10 border-b border-line tab:mt-14">
+      {otherAreas.map((item) => (
+        <li>
+          <a href={`/${item.slug}`} data-astro-prefetch class="group flex items-center justify-between gap-6 border-t border-line py-6 hover:text-muted">
+            <span class="grid flex-1 gap-1 tab:grid-cols-2 tab:items-baseline tab:gap-10"><span class="text-xl font-medium tracking-tight">{item.name}</span><span class="text-muted">{item.summary}</span></span>
+            <Icon name="arrow" class="transition-transform group-hover:translate-x-1" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <DemoCta />
+</BaseLayout>

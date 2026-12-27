@@ -1,0 +1,23 @@
+export type Theme = 'dark' | 'light';
+
+export const site = {
+  name: 'Allenflow',
+  tagline: 'Un solo sistema ordena tu empresa',
+  description:
+    'ERP para empresas peruanas: ventas, compras, inventario, operaciones, finanzas y contabilidad en un solo sistema.',
+  // Número con código de país y sin signos, por ejemplo 51999888777. Vacío: los botones bajan a la sección de demo.
+  whatsapp: '',
+  // Tema con el que se abre la web la primera vez
+  defaultTheme: 'dark' as Theme,
+};
+
+// Enlaces directos del menú (Módulos es el desplegable y sale de areas.ts)
+export const navLinks = [
+  { label: 'Plataforma', href: '/#plataforma' },
+  { label: 'Preguntas', href: '/#preguntas' },
+];
+
+// Abre WhatsApp si hay número; si no, lleva a la sección de demo
+export function getDemoUrl(message = 'Hola, quiero solicitar una demo de Allenflow.'): string {
+  return site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}` : '#demo';
+}

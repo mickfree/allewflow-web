@@ -1,0 +1,10 @@
+---
+import Icon, { type IconName } from '../ui/Icon.astro';
+const team: { icon: IconName; color: string }[] = [
+  { icon: 'cart', color: '#0284c7' }, { icon: 'box', color: '#ea580c' }, { icon: 'tool', color: '#3f4a3c' }, { icon: 'cash', color: '#b45309' }, { icon: 'book', color: '#075985' },
+];
+---
+<section class="gutter pt-28 text-center">
+  <div data-team class="mb-16 flex justify-center">{team.map((item) => <span data-team-icon class="-mx-1.5 grid size-15.5 place-items-center rounded-full border-2 border-canvas text-white" style={{ background: item.color }}><Icon name={item.icon} size={26} /></span>)}</div>
+  <h2 class="heading mx-auto max-w-[17.5em]">Ventas, almacén, operaciones, finanzas y contabilidad en el mismo equipo</h2>
+</section>
