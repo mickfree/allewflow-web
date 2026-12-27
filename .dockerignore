@@ -1,0 +1,9 @@
+# Lista de lo que sí entra a la imagen; lo demás queda fuera
+*
+!package.json
+!package-lock.json
+!astro.config.mjs
+!tsconfig.json
+!src
+!public
+!deploy/Caddyfile
