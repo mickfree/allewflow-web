@@ -7,25 +7,25 @@ const screens = [0, 2, 3, 5, 1, 6].map((index) => modules[index]!.screen);
 <section data-peru class="track">
   <div data-peru-stage class="peru">
     <h2 data-peru-title class="heading relative z-2 text-center"><span class="block font-serif">Hecho para</span>empresas peruanas</h2>
-    {screens.map((image, index) => <ScreenFrame {image} alt="" sizes="(width < 701px) 220px, 420px" data-peru-screen class={`screen s${index + 1}`} />)}
+    {screens.map((image, index) => <ScreenFrame {image} alt="" sizes="(width < 701px) 264px, 504px" data-peru-screen class={`screen s${index + 1}`} />)}
   </div>
 </section>
 <style>
   .peru { position: relative; display: grid; place-items: center; height: 620px; overflow: hidden; }
   .screen { position: absolute; }
-  .s1 { width: 210px; left: -30px; top: 60px; } .s2 { width: 180px; right: -40px; top: 110px; }
-  .s3 { width: 180px; left: -20px; bottom: 100px; } .s4 { width: 220px; right: -50px; bottom: 50px; }
+  .s1 { width: 252px; left: -30px; top: 60px; } .s2 { width: 216px; right: -52px; top: 110px; }
+  .s3 { width: 216px; left: -20px; bottom: 100px; } .s4 { width: 264px; right: -74px; bottom: 50px; }
   .s5, .s6 { display: none; }
   @media (width >= 701px) {
     .peru { height: 900px; }
-    .s1 { width: 380px; left: 4%; top: 120px; } .s2 { width: 300px; right: 8%; top: 90px; }
-    .s3 { width: 320px; left: 12%; bottom: 90px; } .s4 { width: 420px; right: 3%; bottom: 110px; }
+    .s1 { width: 456px; left: -8%; top: 120px; } .s2 { width: 360px; right: -8%; top: 90px; }
+    .s3 { width: 384px; left: -8%; bottom: 90px; } .s4 { width: 504px; right: -12%; bottom: 110px; }
   }
   /* La sección mide 3.2 pantallas y su contenido queda fijo dentro. Para acortarla, baja ese número. */
   .track[data-pinned] { height: calc((100vh - 80px) * 3.2); }
   .track[data-pinned] .peru { position: sticky; top: 80px; height: calc(100vh - 80px); }
   .track[data-pinned] .screen { display: block; top: 0; bottom: auto; }
-  .track[data-pinned] .s1 { width: min(380px, 25vw); left: 4%; } .track[data-pinned] .s2 { width: min(300px, 22vw); right: 9%; }
-  .track[data-pinned] .s3 { width: min(320px, 23vw); left: 11%; } .track[data-pinned] .s4 { width: min(420px, 27vw); right: 3%; }
-  .track[data-pinned] .s5 { width: min(300px, 22vw); left: 3%; } .track[data-pinned] .s6 { width: min(340px, 24vw); right: 7%; }
+  .track[data-pinned] .s1 { width: min(456px, 30vw); left: 4%; } .track[data-pinned] .s2 { width: min(360px, 26.4vw); right: 9%; }
+  .track[data-pinned] .s3 { width: min(384px, 27.6vw); left: 11%; } .track[data-pinned] .s4 { width: min(504px, 32.4vw); right: 3%; }
+  .track[data-pinned] .s5 { width: min(360px, 26.4vw); left: 3%; } .track[data-pinned] .s6 { width: min(408px, 28.8vw); right: 7%; }
 </style>

@@ -24,6 +24,8 @@ const shareImage = await getImage({ src: image, width: 1200, height: 630, fit: '
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    {/* Va dentro del HTML: en un archivo aparte a veces llega tarde y el cambio de página no se anima */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

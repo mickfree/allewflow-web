@@ -14,7 +14,8 @@ function animateIntro(isMobile: boolean): void {
     .from('[data-hero-line]', { yPercent: 115, duration: 1.1, stagger: 0.12 }, 0.1)
     .from('[data-hero-fade]', { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.55)
     .from('[data-hero-screens]', { opacity: 0, duration: 0.6, ease: 'none' }, 0.6)
-    .from(['center', 'left', 'right'].map((side) => find(`[data-hero-screen='${side}']`)), { y: isMobile ? 70 : 190, duration: 1.4, stagger: 0.1 }, 0.6);
+    // Primero la del centro y luego las de los lados
+    .from([0, -1, 1, -2, 2].map((offset) => find(`[data-hero-slide][data-offset='${offset}'] [data-hero-screen]`)), { y: isMobile ? 70 : 190, duration: 1.4, stagger: 0.1, clearProps: 'transform' }, 0.6);
   delete root.dataset.intro;
 }
 
@@ -22,9 +23,7 @@ function animateIntro(isMobile: boolean): void {
 function animateHeroScreens(): void {
   // Píxeles de scroll hasta quedar rectas. Con un número menor se enderezan antes.
   const distance = 260;
-  const scrollTrigger = { start: 0, end: distance, scrub: 0.3 };
-  gsap.to("[data-hero-screen='left']", { x: -943, rotation: 0, ease: 'none', scrollTrigger });
-  gsap.to("[data-hero-screen='right']", { x: 350, rotation: 0, ease: 'none', scrollTrigger: { ...scrollTrigger } });
+  gsap.fromTo('[data-hero-screens]', { '--tilt': 1 }, { '--tilt': 0, ease: 'none', scrollTrigger: { start: 0, end: distance, scrub: 0.3 } });
 }
 
 function animateCards(isMobile: boolean): void {

@@ -1,0 +1,40 @@
+---
+// Isla dinámica del ERP en pequeño: una muesca con tres puntos que se abre (initIsland en carousel.ts).
+// Conserva los colores del sistema porque lo representa.
+import type { IslandAlert } from '@/data/features';
+import Icon from './Icon.astro';
+interface Props { alerts: IslandAlert[] }
+const { alerts } = Astro.props;
+const tabs = [{ icon: 'bell', count: 3, color: '#dc2626' }, { icon: 'check', count: 2, color: '#b45309' }, { icon: 'download', count: 1, color: '#047857' }] as const;
+---
+<div aria-hidden="true" class="window">
+  <div class="lines">{[70, 100, 85, 100, 60, 90].map((width) => <i style={{ width: `${width}%` }} />)}</div>
+  <div class="island" data-island>
+    <div class="dots"><i style="background:#0284c7" /><i style="background:#ea580c" /><i style="background:#fb923c" /></div>
+    <div class="panel">
+      <p class="search"><Icon name="search" size={13} />Buscar o ir a…<kbd>Ctrl K</kbd></p>
+      <div class="tabs">{tabs.map((tab, index) => <span class:list={[index === 0 && 'active']}><Icon name={tab.icon} size={13} /><b style={{ background: tab.color }}>{tab.count}</b></span>)}</div>
+      {alerts.map((alert) => <p class="alert"><span><b>{alert.title}</b>{alert.detail}</span><small>{alert.when}</small></p>)}
+    </div>
+  </div>
+</div>
+<style>
+  .window { position: absolute; inset: 132px 20px 64px; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 14px 34px -10px #0009; }
+  .lines { display: grid; gap: 14px; padding: 50px 16px 0; }
+  .lines i { height: 8px; border-radius: 4px; background: #ececec; }
+  .island { position: absolute; top: 0; left: 50%; width: 78px; height: 27px; overflow: hidden; border-radius: 0 0 14px 14px; background: #0c0d10; color: #f4f4f5; transform: translateX(-50%); box-shadow: 0 4px 14px #0004; transition: width .52s cubic-bezier(.32, 1.28, .48, 1), height .52s cubic-bezier(.32, 1.28, .48, 1), border-radius .4s; }
+  .island[data-open] { width: 250px; height: 212px; border-radius: 0 0 22px 22px; box-shadow: 0 20px 40px -10px #0009; }
+  .dots { position: absolute; inset: 0 0 auto; display: flex; height: 27px; align-items: center; justify-content: center; gap: 6px; transition: opacity .18s; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; }
+  .panel { position: absolute; top: 0; left: 50%; width: 250px; padding: 11px 12px; font-size: 11px; line-height: 1.35; opacity: 0; transform: translateX(-50%) scale(.96); transition: opacity .18s, transform .28s; }
+  .island[data-open] .dots { opacity: 0; }
+  .island[data-open] .panel { opacity: 1; transform: translateX(-50%); transition-delay: .08s; }
+  .search { display: flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid #ffffff1a; border-radius: 9px; background: #ffffff0d; color: #a3a5b0; }
+  .search kbd { margin-left: auto; font: inherit; font-size: 10px; }
+  .tabs { display: flex; gap: 4px; margin: 9px 0 7px; padding-bottom: 9px; border-bottom: 1px solid #ffffff14; }
+  .tabs span { display: flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 20px; color: #a3a5b0; }
+  .tabs .active { background: #fff; color: #0c0d10; }
+  .tabs b { padding: 0 5px; border-radius: 8px; color: #fff; font-size: 10px; }
+  .alert { display: flex; justify-content: space-between; gap: 8px; padding: 4px 2px; color: #a3a5b0; }
+  .alert b { display: block; color: #f4f4f5; font-weight: 600; } .alert small { font-size: 10px; white-space: nowrap; }
+</style>
