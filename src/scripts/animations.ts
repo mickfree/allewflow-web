@@ -73,5 +73,5 @@ export function initHomeAnimations(): void {
   });
   // Recalcula las posiciones cuando cambia el alto de la página
   document.fonts.ready.then(() => ScrollTrigger.refresh());
-  document.querySelectorAll('[data-accordion]').forEach((item) => item.addEventListener('toggle', () => ScrollTrigger.refresh()));
+  document.querySelectorAll('[data-accordion]').forEach((item) => ['toggle', 'accordionend'].forEach((name) => item.addEventListener(name, () => ScrollTrigger.refresh())));
 }

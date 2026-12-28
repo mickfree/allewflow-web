@@ -10,9 +10,11 @@ const screens = names.map((name) => ({ name, image: modules.find((module) => mod
 const getOffset = (index: number) => (index > screens.length / 2 ? index - screens.length : index);
 const lines = ['Un solo sistema', 'ordena tu empresa'];
 const facts = [
-  { value: 'SUNAT', label: 'tipo de cambio diario' },
+  { value: 'RUC', label: 'datos al instante' },
+  { value: 'CPE', label: 'facturas y notas electrónicas' },
+  { value: 'GRE', label: 'guías de remisión electrónicas' },
+  { value: 'SIRE', label: 'registro de ventas y compras' },
   { value: 'PCGE', label: 'plan contable peruano' },
-  { value: 'Sedes', label: 'todas en un mismo lugar' },
 ];
 ---
 <section class="overflow-hidden pt-18 text-center tab:pt-40">
@@ -30,8 +32,8 @@ const facts = [
   </div>
   <div class="gutter pt-12 pb-20 tab:pt-16 tab:pb-30">
     <p class="text-soft">Preparado para la forma de trabajar en Perú</p>
-    <ul class="mt-10 flex justify-center gap-3 tab:mt-14 tab:gap-30">
-      {facts.map((fact) => <li class="flex-1 text-xs tab:w-41 tab:flex-none"><b class="mb-2.5 block text-[25px] leading-[1.08] font-light tracking-[-0.04em] tab:mb-4 tab:text-[40px]">{fact.value}</b>{fact.label}</li>)}
+    <ul class="mx-auto mt-10 grid max-w-280 grid-cols-2 gap-x-4 gap-y-10 tab:mt-14 tab:grid-cols-5 tab:gap-x-6">
+      {facts.map((fact) => <li class="text-xs text-balance max-tab:last:odd:col-span-2"><b class="mb-2.5 block text-[25px] leading-[1.08] font-light tracking-[-0.04em] tab:mb-4 tab:text-[40px]">{fact.value}</b>{fact.label}</li>)}
     </ul>
   </div>
 </section>
