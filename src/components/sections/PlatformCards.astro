@@ -2,6 +2,7 @@
 import { features } from '@/data/features';
 import FeatureVisual from '../ui/FeatureVisual.astro';
 import Icon from '../ui/Icon.astro';
+import IslandVisual from '../ui/IslandVisual.astro';
 ---
 <section id="plataforma" data-slider class="bg-white pt-22 text-black tab:pt-28">
   <div class="gutter mb-12 grid justify-items-center gap-5 text-center tab:mb-20 tab:grid-cols-2 tab:justify-items-start tab:text-left">
@@ -14,7 +15,7 @@ import Icon from '../ui/Icon.astro';
         <a href={`/${feature.area}`} class="scene relative block h-105 overflow-hidden rounded-lg p-6 text-white" style={{ '--light': feature.tones[0], '--mid': feature.tones[1], '--dark': feature.tones[2] }}>
           <h3 class="mb-2 text-xl leading-6 font-semibold tracking-tight">{feature.title}</h3>
           <p class="text-xs">{feature.text}</p>
-          <FeatureVisual visual={feature.visual} />
+          {feature.visual.kind === 'island' ? <IslandVisual alerts={feature.visual.alerts} /> : <FeatureVisual visual={feature.visual} />}
           <Icon name="arrow" size={24} class="absolute right-6 bottom-6" />
         </a>
       </li>
@@ -28,4 +29,4 @@ import Icon from '../ui/Icon.astro';
     </div>
   </div>
 </section>
-<script>import { initSlider } from '@/scripts/carousel'; initSlider();</script>
+<script>import { initIsland, initSlider } from '@/scripts/carousel'; initSlider(); initIsland();</script>

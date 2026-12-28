@@ -66,3 +66,15 @@
 
 /* Listas deslizables sin barra visible */
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* Cambio de página: el encabezado se queda quieto y el contenido se funde.
+   Se activa en el <head> de BaseLayout. Es nativo del navegador; donde no exista, la página cambia como siempre. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-header] { view-transition-name: site-header; }
+  ::view-transition { background: var(--canvas); }
+  ::view-transition-group(site-header) { z-index: 1; }
+  ::view-transition-old(root) { animation: page-out .16s ease-in both; }
+  ::view-transition-new(root) { animation: page-in .38s .1s cubic-bezier(.22, 1, .36, 1) both; }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } }
