@@ -16,7 +16,7 @@ const otherAreas = areas.filter((item) => item.slug !== slug);
 // El fondo de la captura usa los tonos del módulo principal del área
 const [light, mid, dark] = modules.find((module) => module.area === slug)!.tones;
 ---
-<BaseLayout title={area.seoTitle} description={area.seoDescription} image={area.main.image}>
+<BaseLayout title={area.seoTitle} description={area.seoDescription} shareImage={area.slug}>
   <section class="gutter grid gap-8 pt-14 pb-12 tab:pt-24 tab:pb-16 nav:grid-cols-[1.5fr_1fr] nav:items-end nav:gap-20">
     <h1 class="max-w-[13em] text-[40px] leading-[1.04] font-light tracking-[-0.055em] text-balance tab:text-[64px]">{area.title}</h1>
     <div class="max-w-110">

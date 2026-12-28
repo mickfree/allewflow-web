@@ -7,6 +7,8 @@ export const site = {
     'ERP para empresas peruanas: ventas, compras, inventario, operaciones, finanzas y contabilidad en un solo sistema.',
   // Número con código de país y sin signos, por ejemplo 51999888777. Vacío: los botones bajan a la sección de demo.
   whatsapp: '',
+  // Datos legales: salen en el pie y en /privacidad. Lo que esté vacío no se muestra.
+  company: { legalName: '', ruc: '', address: '', email: '' },
   // Tema con el que se abre la web la primera vez
   defaultTheme: 'dark' as Theme,
 };

@@ -1,9 +1,11 @@
 ---
 import { areas } from '@/data/areas';
 import { getDemoUrl, navLinks, site } from '@/data/site';
+const { legalName, ruc, address, email } = site.company;
+const legal = [legalName, ruc && `RUC ${ruc}`, address].filter(Boolean).join(' · ');
 const columns = [
   { title: 'Módulos', links: areas.map((area) => ({ label: area.name, href: `/${area.slug}` })) },
-  { title: site.name, links: [...navLinks, { label: 'Solicitar demo', href: getDemoUrl() }] },
+  { title: site.name, links: [...navLinks, { label: 'Solicitar demo', href: getDemoUrl() }, ...(email ? [{ label: email, href: `mailto:${email}` }] : [])] },
 ];
 ---
 <footer class="mx-4 grid grid-cols-2 gap-x-4 gap-y-9 border-t border-line pt-9 pb-10 text-[13px] tab:mx-10 nav:grid-cols-[1fr_240px_240px]">
@@ -14,5 +16,8 @@ const columns = [
       <ul class="space-y-2.5">{column.links.map((link) => <li><a href={link.href} class="text-muted hover:text-ink">{link.label}</a></li>)}</ul>
     </div>
   ))}
-  <p class="col-span-full mt-5 border-t border-line pt-7 text-xs text-muted tab:mt-16">© {new Date().getFullYear()} {site.name}</p>
+  <div class="col-span-full mt-5 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-line pt-7 text-xs text-muted tab:mt-16">
+    <p>© {new Date().getFullYear()} {site.name}{legal && ` · ${legal}`}</p>
+    <a href="/privacidad" class="hover:text-ink">Política de privacidad</a>
+  </div>
 </footer>

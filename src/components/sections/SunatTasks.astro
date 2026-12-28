@@ -1,0 +1,26 @@
+---
+import { sunatTasks } from '@/data/sunat';
+const tones = { ok: 'bg-[#e6f5ef] text-[#047857]', warn: 'bg-[#fdf1e1] text-[#92400e]' };
+---
+<section id="sunat" class="gutter pt-22 pb-26 tab:pt-32 tab:pb-36">
+  <div class="mb-12 grid gap-5 tab:mb-20 tab:grid-cols-2">
+    <h2 class="heading max-w-[13em]">Lo que pide SUNAT, desde el mismo sistema</h2>
+    <p class="max-w-136 text-soft">Tus comprobantes, guías y registros salen de lo que ya trabajaste. No tienes que volver a escribirlo.</p>
+  </div>
+  <ul class="grid gap-4 nav:grid-cols-2 nav:gap-6">
+    {sunatTasks.map(({ code, title, text, example }) => (
+      <li class="grid gap-8 rounded-lg bg-chip p-6 tab:grid-cols-2 tab:gap-6 tab:p-8">
+        <div>
+          <span class="block text-[40px] leading-none font-light tracking-[-0.04em]">{code}</span>
+          <h3 class="mt-5 mb-2.5 text-xl leading-6 font-semibold tracking-tight tab:mt-8">{title}</h3>
+          <p class="text-soft">{text}</p>
+        </div>
+        <div class="self-center rounded-lg bg-white p-5 text-[13px] text-[#1a1a1a] tabular-nums shadow-lg">
+          <p class="mb-3 flex flex-wrap items-center justify-between gap-2 font-semibold">{example.title}<span class:list={['rounded-full px-2.5 py-0.5 text-xs font-medium', tones[example.tone]]}>{example.status}</span></p>
+          <dl>{example.rows.map(([label, value]) => <div class="flex justify-between gap-4 border-t border-[#ececec] py-2 last:pb-0"><dt class="text-[#5c5c5c]">{label}</dt><dd class="text-right font-medium">{value}</dd></div>)}</dl>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-6 text-xs text-muted">Ejemplos con datos ficticios. Allenflow es un sistema privado, no un servicio de SUNAT.</p>
+</section>

@@ -1,0 +1,48 @@
+---
+import { site } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+const { legalName, ruc, address, email } = site.company;
+// La ley pide identificar al responsable: no publicar con estos datos vacíos
+if (!legalName || !ruc || !address || !email) console.warn('[privacidad] Faltan datos de la empresa en src/data/site.ts');
+---
+<BaseLayout title="Política de privacidad" description="Qué datos recibe Allenflow desde esta web, para qué los usa y cómo pedir que los borre.">
+  <article class="gutter mx-auto max-w-190 pt-14 pb-26 tab:pt-24">
+    <h1 class="text-[40px] leading-[1.04] font-light tracking-[-0.055em] text-balance tab:text-[64px]">Política de privacidad</h1>
+    <p class="mt-6 text-muted">Actualizada el 27 de diciembre de 2026</p>
+    <div class="text">
+      <h2>Quién responde por tus datos</h2>
+      {legalName
+        ? <p>{legalName}{ruc && `, con RUC ${ruc}`}{address && ` y domicilio en ${address}`}. En esta página nos llamamos {site.name}.</p>
+        : <p>{site.name}, el sistema que se presenta en esta web.</p>}
+      <p>Esta política cubre esta web y las conversaciones para pedir una demo. El uso del sistema por parte de los clientes se acuerda aparte con cada empresa.</p>
+
+      <h2>Qué datos recibimos</h2>
+      <ul>
+        <li><b>Lo que nos escribes.</b> Si pides una demo, recibimos tu número, tu nombre y lo que nos cuentes de tu empresa.</li>
+        <li><b>El RUC.</b> Si lo escribes en la web, solo revisamos que esté bien escrito y lo ponemos en el mensaje que tú decides enviar. La web no lo guarda.</li>
+        <li><b>Datos de conexión.</b> Como en cualquier web, tu dirección IP y tu navegador se usan para mostrarte la página y protegerla de ataques.</li>
+      </ul>
+      <p>No usamos cookies de publicidad ni herramientas que midan tus visitas. Tu navegador guarda si prefieres el tema claro u oscuro, y ese dato no sale de tu equipo.</p>
+
+      <h2>Para qué los usamos</h2>
+      <p>Para responderte, preparar tu demo y enviarte una propuesta si la pides. No vendemos tus datos ni los usamos para publicidad de otros.</p>
+
+      <h2>Quién más interviene</h2>
+      <p>Si nos escribes por WhatsApp, el mensaje pasa por ese servicio, que es de Meta. La web llega a ti a través de Cloudflare y está en un servidor en Canadá. Por eso, algunos datos pueden tratarse fuera del Perú.</p>
+
+      <h2>Cuánto tiempo los guardamos</h2>
+      <p>Mientras dure la conversación o la relación comercial, o hasta que nos pidas borrarlos. Solo los guardamos más tiempo si una ley nos obliga.</p>
+
+      <h2>Qué puedes pedirnos</h2>
+      <p>La Ley 29733, de Protección de Datos Personales, te permite saber qué datos tuyos tenemos, corregirlos, pedir que los borremos u oponerte a que los usemos.</p>
+      <p>{email ? <>Escríbenos a <a href={`mailto:${email}`}>{email}</a></> : 'Escríbenos por el mismo medio por el que nos contactaste'} y dinos qué necesitas. Si no quedas conforme, puedes acudir a la Autoridad Nacional de Protección de Datos Personales, del Ministerio de Justicia y Derechos Humanos.</p>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .text { margin-top: 56px; font-size: 17px; line-height: 1.6; color: var(--soft); }
+  .text h2 { margin: 44px 0 12px; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+  .text :is(p, li) + :is(p, li), .text ul + p { margin-top: 14px; }
+  .text ul { padding-left: 20px; list-style: disc; } .text b { color: var(--ink); font-weight: 600; }
+  .text a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+</style>
