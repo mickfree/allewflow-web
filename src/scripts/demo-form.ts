@@ -15,7 +15,7 @@ export function initDemoForm() {
     button.disabled = true;
     button.textContent = 'Enviando…';
     try {
-      if (!data.access_key) throw new Error('Falta web3formsKey en src/data/site.ts');
+      if (!data.access_key) throw new Error('Falta PUBLIC_WEB3FORMS_KEY en .env');
       const response = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

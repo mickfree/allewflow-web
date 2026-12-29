@@ -7,7 +7,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 COPY . .
-RUN npm run build
+# Clave del formulario de demo: llega desde el .env por compose.yml
+ARG PUBLIC_WEB3FORMS_KEY
+RUN PUBLIC_WEB3FORMS_KEY="$PUBLIC_WEB3FORMS_KEY" npm run build
 
 # ---------- Etapa 2: servir los archivos con Caddy ----------
 FROM caddy:2-alpine
