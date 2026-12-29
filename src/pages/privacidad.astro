@@ -8,7 +8,7 @@ if (!legalName || !ruc || !address || !email) console.warn('[privacidad] Faltan 
 <BaseLayout title="Política de privacidad" description="Qué datos recibe Allenflow desde esta web, para qué los usa y cómo pedir que los borre.">
   <article class="gutter mx-auto max-w-190 pt-14 pb-26 tab:pt-24">
     <h1 class="text-[40px] leading-[1.04] font-light tracking-[-0.055em] text-balance tab:text-[64px]">Política de privacidad</h1>
-    <p class="mt-6 text-muted">Actualizada el 27 de diciembre de 2026</p>
+    <p class="mt-6 text-muted">Actualizada el 28 de diciembre de 2026</p>
     <div class="text">
       <h2>Quién responde por tus datos</h2>
       {legalName
@@ -18,8 +18,8 @@ if (!legalName || !ruc || !address || !email) console.warn('[privacidad] Faltan 
 
       <h2>Qué datos recibimos</h2>
       <ul>
-        <li><b>Lo que nos escribes.</b> Si pides una demo, recibimos tu número, tu nombre y lo que nos cuentes de tu empresa.</li>
-        <li><b>El RUC.</b> Si lo escribes en la web, solo revisamos que esté bien escrito y lo ponemos en el mensaje que tú decides enviar. La web no lo guarda.</li>
+        <li><b>Lo que nos escribes.</b> Si pides una demo, recibimos tu nombre, tu correo, tu celular, el RUC de tu empresa y lo que nos cuentes de ella.</li>
+        <li><b>El RUC.</b> Si lo escribes en la portada, solo revisamos que esté bien escrito y lo pasamos al formulario de demo. No nos llega hasta que tú envías la solicitud.</li>
         <li><b>Datos de conexión.</b> Como en cualquier web, tu dirección IP y tu navegador se usan para mostrarte la página y protegerla de ataques.</li>
       </ul>
       <p>No usamos cookies de publicidad ni herramientas que midan tus visitas. Tu navegador guarda si prefieres el tema claro u oscuro, y ese dato no sale de tu equipo.</p>
@@ -28,7 +28,7 @@ if (!legalName || !ruc || !address || !email) console.warn('[privacidad] Faltan 
       <p>Para responderte, preparar tu demo y enviarte una propuesta si la pides. No vendemos tus datos ni los usamos para publicidad de otros.</p>
 
       <h2>Quién más interviene</h2>
-      <p>Si nos escribes por WhatsApp, el mensaje pasa por ese servicio, que es de Meta. La web llega a ti a través de Cloudflare y está en un servidor en Canadá. Por eso, algunos datos pueden tratarse fuera del Perú.</p>
+      <p>El formulario de demo funciona con Web3Forms, un servicio que nos envía tu solicitud por correo y guarda una copia, junto con tu dirección IP y tu navegador. {site.whatsapp && 'Si nos escribes por WhatsApp, el mensaje pasa por ese servicio, que es de Meta. '}La web llega a ti a través de Cloudflare y está en un servidor en Canadá. Por eso, algunos datos pueden tratarse fuera del Perú.</p>
 
       <h2>Cuánto tiempo los guardamos</h2>
       <p>Mientras dure la conversación o la relación comercial, o hasta que nos pidas borrarlos. Solo los guardamos más tiempo si una ley nos obliga.</p>

@@ -1,8 +1,10 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-type Props = HTMLAttributes<'a'>;
+// Con href es un enlace; sin href, un botón
+type Props = HTMLAttributes<'a'> & Pick<HTMLAttributes<'button'>, 'type'>;
 const { class: className, ...rest } = Astro.props;
+const Tag = rest.href ? 'a' : 'button';
 // Los enlaces a WhatsApp se abren en otra pestaña
 const external = String(rest.href ?? '').startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
 ---
-<a class:list={['inline-flex h-15 items-center justify-center rounded bg-action px-9 text-sm font-semibold uppercase text-on-action transition-colors hover:bg-action-hover', className]} {...external} {...rest}><slot /></a>
+<Tag class:list={['inline-flex h-15 items-center justify-center rounded bg-action px-9 text-sm font-semibold uppercase text-on-action transition-colors hover:bg-action-hover', className]} {...external} {...rest}><slot /></Tag>

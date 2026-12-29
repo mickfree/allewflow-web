@@ -12,12 +12,10 @@ import Icon from '../ui/Icon.astro';
 </section>
 <script>
   import { getDemoUrl, site } from '@/data/site';
+  import { isValidRuc, rucHelp } from '@/scripts/ruc';
   const form = document.querySelector<HTMLFormElement>('[data-ruc-form]')!;
   const message = document.querySelector<HTMLElement>('#ruc-message')!;
   const input = form.querySelector('input')!;
-
-  // Solo revisa el formato; no consulta SUNAT
-  const isValidRuc = (value: string) => /^(10|15|17|20)\d{9}$/.test(value);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -25,13 +23,19 @@ import Icon from '../ui/Icon.astro';
     const valid = isValidRuc(ruc);
     input.setAttribute('aria-invalid', String(!valid));
     if (!valid) {
-      message.textContent = 'El RUC tiene 11 dígitos y empieza con 10, 15, 17 o 20. Revísalo.';
+      message.textContent = `${rucHelp} Revísalo.`;
       input.focus();
       return;
     }
-    message.textContent = 'Listo. Ahora solicita tu demo.';
-    const url = getDemoUrl(`Hola, quiero una demo de Allenflow. Mi RUC es ${ruc}.`);
-    if (site.whatsapp) window.open(url, '_blank', 'noopener');
-    else document.querySelector('#demo')?.scrollIntoView();
+    message.textContent = 'Listo. Ahora completa tus datos.';
+    if (site.whatsapp) {
+      window.open(getDemoUrl(`Hola, quiero una demo de Allenflow. Mi RUC es ${ruc}.`), '_blank', 'noopener');
+      return;
+    }
+    // Pasa el RUC al formulario de demo
+    const demoForm = document.querySelector<HTMLFormElement>('[data-demo-form]')!;
+    demoForm.querySelector<HTMLInputElement>('[name="RUC"]')!.value = ruc;
+    demoForm.scrollIntoView({ block: 'center' });
+    demoForm.querySelector<HTMLInputElement>('[name="name"]')!.focus({ preventScroll: true });
   });
 </script>
