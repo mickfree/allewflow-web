@@ -1,11 +1,12 @@
 ---
 import { areas } from '@/data/areas';
 import { getDemoUrl, navLinks, site } from '@/data/site';
+const demoUrl = getDemoUrl(undefined, Astro.url.pathname);
 const { legalName, ruc, address, email } = site.company;
 const legal = [legalName, ruc && `RUC ${ruc}`, address].filter(Boolean).join(' · ');
 const columns = [
   { title: 'Módulos', links: areas.map((area) => ({ label: area.name, href: `/${area.slug}` })) },
-  { title: site.name, links: [...navLinks, { label: 'Solicitar demo', href: getDemoUrl() }, ...(email ? [{ label: email, href: `mailto:${email}` }] : [])] },
+  { title: site.name, links: [...navLinks, { label: 'Solicitar demo', href: demoUrl }, ...(email ? [{ label: email, href: `mailto:${email}` }] : [])] },
 ];
 ---
 <footer class="mx-4 grid grid-cols-2 gap-x-4 gap-y-9 border-t border-line pt-9 pb-10 text-[13px] tab:mx-10 nav:grid-cols-[1fr_240px_240px]">

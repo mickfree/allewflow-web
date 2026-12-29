@@ -5,6 +5,7 @@ import ModulesMenu from './ModulesMenu.astro';
 import Button from './ui/Button.astro';
 import Icon from './ui/Icon.astro';
 import ThemeToggle from './ui/ThemeToggle.astro';
+const demoUrl = getDemoUrl(undefined, Astro.url.pathname);
 ---
 <header data-header class="gutter sticky top-0 z-20 grid h-20 grid-cols-[1fr_auto] items-center bg-canvas text-ink nav:grid-cols-[1fr_auto_1fr]">
   <a href="/" class="flex items-center gap-2.5 text-[21px] font-semibold tracking-tight"><Logo height={22} width={25} aria-hidden="true" />{site.name}</a>
@@ -14,7 +15,7 @@ import ThemeToggle from './ui/ThemeToggle.astro';
   </nav>
   <div class="flex items-center justify-end gap-3">
     <ThemeToggle />
-    <div class="hidden tab:block"><Button href={getDemoUrl()} class="px-7.5!">Solicitar demo</Button></div>
+    <div class="hidden tab:block"><Button href={demoUrl} class="px-7.5!">Solicitar demo</Button></div>
     <button type="button" data-menu-button aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú" class="grid size-11 place-items-center nav:hidden"><Icon name="menu" size={26} class="open-icon" /><Icon name="close" size={26} class="close-icon" /></button>
   </div>
 </header>

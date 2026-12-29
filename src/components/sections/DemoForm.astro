@@ -1,0 +1,39 @@
+---
+import { site } from '@/data/site';
+import { rucHelp, rucPattern } from '@/scripts/ruc';
+import Button from '../ui/Button.astro';
+const { email } = site.company;
+if (!site.web3formsKey) console.warn('[demo] Falta web3formsKey en src/data/site.ts: el formulario no puede enviar');
+const error = `No pudimos enviar tu solicitud. Inténtalo de nuevo en unos minutos${email ? ` o escríbenos a ${email}` : ''}.`;
+const fields = [
+  { name: 'name', label: 'Nombre', autocomplete: 'name', maxlength: 100 },
+  { name: 'email', label: 'Correo', type: 'email', autocomplete: 'email', maxlength: 150 },
+  { name: 'Celular', label: 'Celular o WhatsApp', type: 'tel', autocomplete: 'tel', maxlength: 20, pattern: '[+]?[0-9 ]{9,19}', title: 'Escribe al menos 9 dígitos.' },
+  { name: 'RUC', label: 'RUC de tu empresa', inputmode: 'numeric', autocomplete: 'off', maxlength: 11, pattern: rucPattern, title: rucHelp },
+] as const;
+const control = 'mt-2 block w-full rounded-lg bg-field px-4 text-base outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus)';
+---
+<div class="w-full max-w-130">
+  <form data-demo-form data-error={error} action="https://api.web3forms.com/submit" method="post" class="grid gap-5 tab:grid-cols-2">
+    <input type="hidden" name="access_key" value={site.web3formsKey} />
+    <input type="hidden" name="from_name" value={`Web de ${site.name}`} />
+    <input type="hidden" name="subject" value="Solicitud de demo" />
+    <input type="hidden" name="Página" value={Astro.url.pathname} />
+    {/* Trampa para robots: una persona no la ve */}
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+    {fields.map(({ label, ...field }) => <label class="text-sm font-semibold">{label}<input {...field} required class:list={[control, 'h-13 font-normal']} /></label>)}
+    <label class="text-sm font-semibold tab:col-span-2">¿Qué quieres ordenar primero? <span class="font-normal text-muted">(opcional)</span>
+      <textarea name="Qué quiere ordenar primero" rows="3" maxlength="1000" class:list={[control, 'resize-y py-3 font-normal']}></textarea>
+    </label>
+    <p class="text-xs text-muted tab:col-span-2">Usamos estos datos para responderte y preparar tu demo. Lee la <a href="/privacidad" class="text-ink underline underline-offset-3">política de privacidad</a>.</p>
+    <div class="tab:col-span-2">
+      <Button type="submit" class="w-full disabled:opacity-60 tab:w-auto">Enviar solicitud</Button>
+      <p data-demo-message role="alert" class="mt-4 min-h-5 text-sm"></p>
+    </div>
+  </form>
+  <div data-demo-done tabindex="-1" hidden class="outline-none">
+    <p class="heading">Recibimos tu solicitud</p>
+    <p class="mt-4 text-soft">Te escribiremos al correo o celular que nos dejaste para coordinar la demo.</p>
+  </div>
+</div>
+<script>import { initDemoForm } from '@/scripts/demo-form'; initDemoForm();</script>
