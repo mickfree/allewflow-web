@@ -1,5 +1,5 @@
 ---
-// Panel desplegable con las 4 áreas y una captura de la que se señala
+// Panel desplegable con las 4 áreas y la esquina ampliada de la captura de la que se señala
 import { areas } from '@/data/areas';
 import Icon from './ui/Icon.astro';
 import ScreenFrame from './ui/ScreenFrame.astro';
@@ -21,7 +21,7 @@ import ScreenFrame from './ui/ScreenFrame.astro';
         ))}
       </ul>
       <div class="hidden nav:block" aria-hidden="true">
-        {areas.map((area, index) => <ScreenFrame image={area.main.image} alt="" sizes="720px" data-area-preview={index} hidden={index !== 0} class="[&[hidden]]:hidden" />)}
+        {areas.map((area, index) => <ScreenFrame image={area.main.image} alt="" sizes="1584px" data-area-preview={index} hidden={index !== 0} class="[&[hidden]]:hidden [&_img]:origin-top-left [&_img]:scale-220" />)}
       </div>
     </div>
   </div>
