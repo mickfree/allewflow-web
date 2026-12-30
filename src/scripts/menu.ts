@@ -47,7 +47,7 @@ document.addEventListener('keydown', (event) => {
 
 // Muestra la captura del área señalada
 panel.querySelectorAll<HTMLElement>('[data-area]').forEach((link) => {
-  const show = () => previews.forEach((preview) => { preview.hidden = preview.dataset.areaPreview !== link.dataset.area; });
+  const show = () => previews.forEach((preview) => { preview.toggleAttribute('data-active', preview.dataset.areaPreview === link.dataset.area); });
   link.addEventListener('pointerenter', show);
   link.addEventListener('focus', show);
 });

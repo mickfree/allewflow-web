@@ -29,7 +29,19 @@ const demoUrl = getDemoUrl(undefined, Astro.url.pathname);
     [data-header][data-open] .menu { display: block; }
   }
   @media (width >= 1181px) {
-    [data-modules][data-open] [data-modules-panel] { display: block; }
+    /* El panel se despliega hacia abajo y su contenido lo acompaña. allow-discrete deja animar también el cierre;
+       donde no exista, se abre y se cierra sin animación. */
+    [data-modules-panel] { clip-path: inset(0 0 100%); transition: clip-path .28s cubic-bezier(.4, 0, .2, 1), display .28s allow-discrete; }
+    [data-modules-panel] > div { opacity: 0; transform: translateY(-16px); transition: opacity .18s, transform .28s cubic-bezier(.4, 0, .2, 1); }
+    [data-modules][data-open] [data-modules-panel] { display: block; clip-path: inset(0); transition-duration: .45s; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
+    [data-modules][data-open] [data-modules-panel] > div { opacity: 1; transform: none; transition-duration: .4s, .5s; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
+    @starting-style {
+      [data-modules][data-open] [data-modules-panel] { clip-path: inset(0 0 100%); }
+      [data-modules][data-open] [data-modules-panel] > div { opacity: 0; transform: translateY(-16px); }
+    }
+    /* La captura nueva aparece encima; la anterior se quita cuando ya quedó tapada */
+    [data-area-preview] { opacity: 0; transition: opacity 0s .3s; }
+    [data-area-preview][data-active] { z-index: 1; opacity: 1; transition: opacity .3s ease-out; }
     [data-modules-trigger][aria-expanded='true'] svg { transform: rotate(180deg); }
   }
 </style>
