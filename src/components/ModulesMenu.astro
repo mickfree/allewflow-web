@@ -20,8 +20,8 @@ import ScreenFrame from './ui/ScreenFrame.astro';
           </li>
         ))}
       </ul>
-      <div class="hidden nav:block" aria-hidden="true">
-        {areas.map((area, index) => <ScreenFrame image={area.main.image} alt="" sizes="1584px" data-area-preview={index} hidden={index !== 0} class="[&[hidden]]:hidden [&_img]:origin-top-left [&_img]:scale-220" />)}
+      <div class="hidden nav:grid" aria-hidden="true">
+        {areas.map((area, index) => <ScreenFrame image={area.main.image} alt="" sizes="1584px" data-area-preview={index} data-active={index === 0 ? '' : undefined} class="[grid-area:1/1] [&_img]:origin-top-left [&_img]:scale-220" />)}
       </div>
     </div>
   </div>
